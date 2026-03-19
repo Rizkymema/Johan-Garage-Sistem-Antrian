@@ -84,7 +84,7 @@ npm run start   # Menjalankan hasil build production
    - Shortcut keyboard `Ctrl + Shift + A`, atau
    - Double click area header.
 3. Tambahkan data pelanggan (nama, kendaraan, keluhan).
-4. Lakukan panggil pelanggan dari kartu mekanik.
+4. Lakukan panggil pelanggan dari panel kontrol admin (bagian **Panggil Pelanggan**) atau dari kartu mekanik.
 5. Selesaikan servis setelah pekerjaan selesai.
 6. Ubah teks berjalan dan aktif/nonaktifkan suara sesuai kebutuhan operasional.
 
