@@ -21,6 +21,7 @@ interface AdminPanelProps {
   onSetRunningTextAction: (text: string) => void;
   onSetSoundEnabledAction: (enabled: boolean) => void;
   onAssignCustomerAction: (input: FormState) => boolean;
+  onCallCustomerAction: (workstationId: string) => void;
 }
 
 const INITIAL_FORM: FormState = {
@@ -39,6 +40,7 @@ export function AdminPanel({
   onSetRunningTextAction,
   onSetSoundEnabledAction,
   onAssignCustomerAction,
+  onCallCustomerAction,
 }: AdminPanelProps) {
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
   const [draftRunningText, setDraftRunningText] = useState<string>(runningText);
@@ -53,6 +55,10 @@ export function AdminPanel({
 
   const availableWorkstations = useMemo(
     () => workstations.filter((item) => item.ticket === null),
+    [workstations],
+  );
+  const waitingWorkstations = useMemo(
+    () => workstations.filter((item) => item.ticket !== null),
     [workstations],
   );
 
@@ -178,6 +184,44 @@ export function AdminPanel({
                 </div>
               </section>
             </div>
+
+            <section className="mt-6 rounded-xl border border-[var(--border)] bg-[var(--panel)] p-5">
+              <div className="mb-4 flex items-center justify-between">
+                <h3 className="text-sm font-bold uppercase tracking-wider text-[var(--gold)]">Panggil Pelanggan</h3>
+                <span className="text-xs font-medium uppercase tracking-wider text-[var(--color-text-secondary)]">
+                  {waitingWorkstations.length} pelanggan menunggu
+                </span>
+              </div>
+
+              {waitingWorkstations.length ? (
+                <div className="grid gap-3 md:grid-cols-2">
+                  {waitingWorkstations.map((workstation) => (
+                    <button
+                      key={workstation.id}
+                      type="button"
+                      onClick={() => onCallCustomerAction(workstation.id)}
+                      className="flex items-center justify-between rounded-xl border border-[var(--border)] bg-[var(--panel-elevated)] px-4 py-3 text-left transition hover:border-[var(--border-accent)] hover:bg-black/20"
+                    >
+                      <span>
+                        <span className="block text-sm font-semibold text-white">
+                          {workstation.ticket?.customerName}
+                        </span>
+                        <span className="block text-xs text-[var(--color-text-secondary)]">
+                          {workstation.mechanic.workstationLabel} • {workstation.mechanic.name}
+                        </span>
+                      </span>
+                      <span className="rounded-lg bg-[var(--gold)] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-black">
+                        Panggil
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              ) : (
+                <p className="rounded-xl border border-dashed border-[var(--border)] px-4 py-5 text-center text-sm text-[var(--color-text-secondary)]">
+                  Belum ada pelanggan yang siap dipanggil.
+                </p>
+              )}
+            </section>
 
             {feedback ? (
               <p className="mt-5 text-center text-sm font-medium text-[var(--gold)]">{feedback}</p>

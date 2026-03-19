@@ -129,6 +129,7 @@ export default function Home() {
         onSetRunningTextAction={setRunningText}
         onSetSoundEnabledAction={setSoundEnabled}
         onAssignCustomerAction={assignCustomer}
+        onCallCustomerAction={callCustomer}
       />
 
       <NotificationPopup
